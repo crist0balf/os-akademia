@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f1623">
   <title>Operačné systémy SPŠ-TaD</title>
   <link rel="icon" type="image/png" href="favicon.jpg">
   <link rel="apple-touch-icon" href="favicon.jpg">
@@ -11,10 +12,15 @@
 </head>
 
 <body>
-    <div class="os-akademia">
+  <div class="os-akademia">
     <header class="os-hlavicka">
       <div class="hlavicka-obsah">
-        <div class="hlavicka-logo">🖥️ Operačné systémy SPŠ-TaD</div>
+        <button class="menu-tlacidlo" id="menu-tlacidlo" type="button" aria-label="Otvoriť menu" aria-expanded="false" aria-controls="bocny-panel">☰</button>
+        <div class="hlavicka-logo">
+          <span class="logo-znacka" aria-hidden="true">&gt;_</span>
+          Operačné systémy SPŠ-TaD
+        </div>
+        <div class="hlavicka-podtitulok">Stredná priemyselná škola techniky a dizajnu</div>
       </div>
       <div class="hlavicka-ovladanie">
         <button class="prepnutie-rezim" onclick="prepnutieRezim()">
@@ -24,16 +30,45 @@
     </header>
 
     <div class="hlavny-kontajner">
-      <div class="bocny-panel" id="bocny-panel">
-      </div>
+      <nav class="bocny-panel" id="bocny-panel" aria-label="Obsah kurzu">
+      </nav>
 
-      <div class="obsah" id="obsah">
-      </div>
+      <main class="obsah" id="obsah">
+      </main>
     </div>
+
     <footer class="os-pata">
       &copy; 2026 Richard Baran | Stredná priemyselná škola techniky a dizajnu
     </footer>
   </div>
-    <script src="script.js"></script>
+
+  <script src="script.js"></script>
+
+  <!-- Mobile menu only (no database logic) -->
+  <script>
+    (function () {
+      var app = document.querySelector('.os-akademia');
+      var btn = document.getElementById('menu-tlacidlo');
+      var panel = document.getElementById('bocny-panel');
+      function nastav(otvorene) {
+        app.classList.toggle('menu-otvorene', otvorene);
+        btn.setAttribute('aria-expanded', String(otvorene));
+      }
+      btn.addEventListener('click', function () {
+        nastav(!app.classList.contains('menu-otvorene'));
+      });
+      /* close after picking a page (not when just expanding a module) */
+      panel.addEventListener('click', function (e) {
+        var modul = e.target.closest('.nazov-modulu');
+        if (e.target.closest('.polozka-podmenu') || (modul && !modul.querySelector('.sipka-modulu'))) {
+          nastav(false);
+        }
+      });
+      /* tap on the dark backdrop closes the menu */
+      app.addEventListener('click', function (e) {
+        if (e.target === app) nastav(false);
+      });
+    })();
+  </script>
 </body>
 </html>
